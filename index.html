@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:1.08rem/1.6 "Avenir Next",Avenir,"Segoe UI","Noto Sans",sans-serif}
 a{color:var(--blue);text-underline-offset:.2em}
-a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .wrap{max-width:88rem;margin:0 auto;padding:0 2rem}
 header .wrap{display:flex;gap:4rem;align-items:center;justify-content:center;padding-top:5rem;padding-bottom:5rem}
 .intro{max-width:46rem;text-align:center}
@@ -26,7 +26,6 @@ h1 span{font-weight:700;color:var(--blue)}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.8rem}
 .links a{font-size:1.15rem}
 .links i{font:normal 1.3em/1 SiteIcons;margin-right:.4em;vertical-align:-.12em;display:inline-block}
-.links img{width:1.4em;height:1.4em;margin-right:.35em;vertical-align:-.3em}
 #photo{width:min(25rem,34vw);flex:none;text-align:center}
 #photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
 #photo figcaption{color:var(--muted);max-width:20rem;margin:1rem auto 0}
@@ -54,6 +53,7 @@ figure{margin:0}
 canvas{display:block;width:100%;aspect-ratio:5/3}
 .control{display:flex;gap:.8rem;align-items:center;margin-top:.6rem}
 .control input{flex:1;min-width:0;accent-color:var(--sky)}
+.control select{flex:1;min-width:0;font:inherit;color:#fff;background:var(--night);border:1px solid #5a6a8c;border-radius:4px;padding:.3rem .5rem}
 .control output{min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
 figcaption{color:var(--muted);font-size:.93rem;line-height:1.45}
 .toy figcaption{color:var(--pale);margin-top:.5rem}
@@ -78,7 +78,7 @@ footer{padding:2rem;text-align:center;color:var(--muted)}
     <p class="text">I study <strong>AGN feedback</strong>: how accreting supermassive black holes shape the evolution of the galaxies that host them. I take a multiwavelength approach, mainly combining integral field spectroscopy from <strong>VLT/MUSE</strong> and <strong>JWST/MIRI</strong> to trace the different phases of the gas.</p>
     <a class="cv" href="cv.pdf">Full CV</a>
     <div class="links">
-      <a href="https://scixplorer.org/search?q=author%3A%22Ceci%2C%20Matteo%22%20year%3A2024-2040&amp;sort=date%20desc"><img src="https://scixplorer.org/favicon.ico" alt="" onerror="this.remove()">NASA SciX</a>
+      <a href="https://scixplorer.org/search?q=author%3A%22Ceci%2C%20Matteo%22%20year%3A2024-2040&amp;sort=date%20desc"><i aria-hidden="true">&#xe9cb;</i>NASA SciX</a>
       <a href="https://orcid.org/0009-0002-2613-9564"><i aria-hidden="true">&#xe9d9;</i>ORCID</a>
       <a href="https://scholar.google.com/citations?hl=en&amp;user=te3suNQAAAAJ"><i aria-hidden="true">&#xe9d4;</i>Google Scholar</a>
     </div>
@@ -95,9 +95,12 @@ footer{padding:2rem;text-align:center;color:var(--muted)}
 <h2>First-author publications</h2>
 <div class="pubgrid">
 <figure class="box toy">
-  <canvas id="cone" width="1600" height="960" role="img" aria-label="Simulated velocity map of a two-sided conical outflow, blue where gas approaches and red where it recedes"></canvas>
+  <canvas id="cone" width="1600" height="960" role="img" aria-label="Simulated velocity map of a two-sided outflow made of gas clouds, blue where gas approaches and red where it recedes"></canvas>
+  <div class="control"><label for="shape">Shape</label><select id="shape">
+    <option value="hollow">Hollow cones</option><option value="filled">Filled cones</option><option value="bubbles">Twin bubbles</option><option value="wide">Wide-angle wind</option><option value="jet">Narrow jet</option>
+  </select></div>
   <div class="control"><label for="inc">Tilt towards you</label><input id="inc" type="range" min="0" max="80" value="35"><output id="deg" for="inc">35°</output></div>
-  <figcaption>A toy outflow: gas leaving a black hole in two hollow cones at constant speed. <span class="b">Blue</span> gas approaches you, <span class="r">red</span> gas recedes. Move the slider to change the viewing angle.</figcaption>
+  <figcaption>A toy outflow: hundreds of gas clouds stream away from a black hole. <span class="b">Blue</span> gas approaches you, <span class="r">red</span> gas recedes. Pick a shape and move the slider to change the viewing angle.</figcaption>
 </figure>
 <div class="panel">
 <!-- Pictures: upload files named ngc4388.png, ngc1365.png and ngc6240.png -->
@@ -136,34 +139,60 @@ footer{padding:2rem;text-align:center;color:var(--muted)}
 <footer>Matteo Ceci, last updated December 2026</footer>
 <script>
 (function(){
-  // Toy model: hollow bicone, constant radial speed, mean line-of-sight velocity per pixel
-  var c=document.getElementById('cone'),g=c.getContext('2d'),s=document.getElementById('inc'),o=document.getElementById('deg');
-  var N=80,M=48,P=110000,pts=new Float32Array(P*3),seed=7;
+  // Toy model: clumpy outflow, flux-weighted line-of-sight velocity in each pixel.
+  // Every cloud moves radially away from the black hole, with some turbulence.
+  var c=document.getElementById('cone'),g=c.getContext('2d'),s=document.getElementById('inc'),o=document.getElementById('deg'),sh=document.getElementById('shape');
+  var W=200,H=120,CL=750,PER=220,P=CL*PER,px=new Float32Array(P),py=new Float32Array(P),pz=new Float32Array(P),
+      vy=new Float32Array(P),vz=new Float32Array(P),fl=new Float32Array(P),seed,rad=Math.PI/180;
+  var small=document.createElement('canvas');small.width=W;small.height=H;
+  var sg=small.getContext('2d'),im=sg.createImageData(W,H);
+  // half-opening angles in degrees (inner, outer) and length of the outflow
+  var cones={hollow:[20,36,1],filled:[0,34,1],wide:[0,68,.64],jet:[0,7,1]};
   function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  for(var k=0;k<P;k++){
-    var r=Math.sqrt(rnd()),t=(14+22*rnd())*Math.PI/180,f=2*Math.PI*rnd(),d=rnd()<.5?1:-1;
-    pts[3*k]=r*Math.sin(t)*Math.cos(f);pts[3*k+1]=d*r*Math.cos(t);pts[3*k+2]=r*Math.sin(t)*Math.sin(f);
+  function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+  function build(){
+    seed=11;var k=0,q=cones[sh.value];
+    for(var n=0;n<CL;n++){
+      var x,y,z,d=n%2?1:-1,f=2*Math.PI*rnd(),t,r;
+      if(q){
+        var a=Math.cos(q[0]*rad),b=Math.cos(q[1]*rad);
+        t=Math.acos(a+(b-a)*rnd());r=q[2]*(.04+.9*Math.pow(rnd(),.65));
+        x=r*Math.sin(t)*Math.cos(f);y=d*r*Math.cos(t);z=r*Math.sin(t)*Math.sin(f);
+      }else{ // thin shells, one on each side, touching at the black hole
+        t=Math.acos(1-2*rnd());r=.45*(.93+.09*rnd());
+        x=r*Math.sin(t)*Math.cos(f);y=d*(.47+r*Math.cos(t));z=r*Math.sin(t)*Math.sin(f);
+      }
+      r=Math.sqrt(x*x+y*y+z*z)+1e-6;
+      var size=(.008+.03*rnd()*rnd())*(.35+r),e=Math.exp(.8*gauss())/(.35+r),
+          uy=y/r+.12*gauss(),uz=z/r+.12*gauss();
+      for(var m=0;m<PER;m++,k++){
+        px[k]=x+size*gauss();py[k]=y+size*gauss();pz[k]=z+size*gauss();vy[k]=uy;vz[k]=uz;fl[k]=e;
+      }
+    }
   }
-  function mix(a,b,t){return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
-  var mid=[226,229,236],blue=[24,72,178],red=[182,34,46],pa=-Math.PI/2;
+  var mid=[232,234,240],blue=[38,92,214],red=[204,44,54];
   function draw(){
-    var i=s.value*Math.PI/180,ci=Math.cos(i),si=Math.sin(i),cp=Math.cos(pa),sp=Math.sin(pa);
-    var n=new Float32Array(N*M),v=new Float32Array(N*M);
-    for(var k=0;k<P;k++){
-      var x=pts[3*k],y=pts[3*k+1],z=pts[3*k+2],Y=y*ci-z*si,Z=y*si+z*ci;
-      var X=x*cp-Y*sp,W=x*sp+Y*cp,a=Math.floor((X/1.04+1)/2*N),b=Math.floor((M/N-W/1.04)/2*N);
-      if(a<0||b<0||a>=N||b>=M)continue;
-      n[b*N+a]++;v[b*N+a]+=Z/Math.sqrt(x*x+y*y+z*z);
+    var i=s.value*rad,ci=Math.cos(i),si=Math.sin(i),F=new Float32Array(W*H),V=new Float32Array(W*H),k,q;
+    for(k=0;k<P;k++){
+      var a=Math.floor((( py[k]*ci-pz[k]*si)/1.06+1)/2*W),b=Math.floor((H/W-px[k]/1.06)/2*W);
+      if(a<0||b<0||a>=W||b>=H)continue;
+      q=b*W+a;F[q]+=fl[k];V[q]+=fl[k]*(vy[k]*si+vz[k]*ci);
     }
-    var w=c.width/N;g.clearRect(0,0,c.width,c.height);
-    for(var q=0;q<N*M;q++)if(n[q]>4){
-      var m=v[q]/n[q];
-      g.fillStyle=mix(mid,m>0?blue:red,Math.min(1,Math.abs(m)*1.25));
-      g.fillRect((q%N)*w,Math.floor(q/N)*w,w,w);
+    var D=im.data;
+    for(q=0;q<W*H;q++){
+      if(F[q]<=0){D[4*q+3]=0;continue}
+      var m=V[q]/F[q],T=Math.min(1,Math.abs(m)*1.3),C=m>0?blue:red;
+      for(k=0;k<3;k++)D[4*q+k]=mid[k]+(C[k]-mid[k])*T;
+      D[4*q+3]=255*Math.min(1,.16+.84*Math.pow(F[q]/(F[q]+14),.8)*1.15);
     }
+    sg.putImageData(im,0,0);
+    g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=false;g.drawImage(small,0,0,c.width,c.height);
+    g.fillStyle='#fff';g.beginPath();g.arc(c.width/2,c.height/2,9,0,7);g.fill();
     o.textContent=s.value+'°';
   }
-  s.addEventListener('input',draw);draw();
+  s.addEventListener('input',draw);
+  sh.addEventListener('change',function(){build();draw()});
+  build();draw();
 })();
 
 (function(){
