@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matteo Ceci</title>
+<meta name="description" content="Matteo Ceci, PhD student in Astrophysics at the University of Florence and INAF Arcetri. AGN feedback and multi-phase outflows.">
+<style>
+:root{--ink:#14213a;--muted:#55617a;--blue:#1f55c0;--night:#10182b;--deep:#0a101e;--pale:#c3cde0;--sky:#93b7ff;--rose:#ff9d98}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:1.08rem/1.6 "Avenir Next",Avenir,"Segoe UI","Noto Sans",sans-serif}
+a{color:var(--blue);text-underline-offset:.2em}
+a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{max-width:78rem;margin:0 auto;padding:0 2rem}
+header .wrap{display:flex;gap:4rem;align-items:center;justify-content:center;padding-top:5rem;padding-bottom:5rem}
+.intro{max-width:46rem;text-align:center}
+h1{font-size:clamp(2.5rem,6vw,3.8rem);line-height:1.1;margin:0 0 1.4rem;font-weight:400;letter-spacing:-.015em}
+h1 span{font-weight:700;color:var(--blue)}
+.who{margin:0 0 1.4rem;font-size:1.2rem;font-weight:600;color:var(--blue)}
+.intro p{margin:0 0 1.4rem}
+.text{font-size:1.2rem}
+.cv{display:block;max-width:24rem;margin:2.2rem auto 1.4rem;padding:.9rem;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border-radius:4px}
+.cv:hover{background:var(--ink)}
+.links a{display:block;font-size:1.15rem;margin:.3rem 0}
+#photo{width:min(25rem,34vw);flex:none;text-align:center}
+#photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+#photo figcaption{color:var(--muted);max-width:20rem;margin:1rem auto 0}
+.pubs{background:var(--night);color:#fff;padding:4.5rem 0}
+.edu{background:var(--deep);color:#fff;padding:4.5rem 0}
+.pubs a,.edu a{color:var(--sky)}
+h2{font-size:2.5rem;font-weight:400;line-height:1.2;margin:0 0 2.5rem}
+.pubs h2{text-align:center}
+.edu h2{font-size:2rem;margin-bottom:1.6rem}
+h3{font-size:1.2rem;margin:0 0 1.2rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem 4rem;align-items:start}
+figure{margin:0}
+.box{border:1px solid #33415f;border-radius:4px;padding:1rem}
+.paper{display:grid;grid-template-columns:16rem 1fr;gap:2.5rem;align-items:center;max-width:58rem;margin:0 auto 2.5rem}
+.paper:last-child{margin-bottom:0}
+.paper h3{font-size:1.3rem;line-height:1.4;margin:.2rem 0 .5rem}
+.pic{position:relative;aspect-ratio:4/3;border:1px solid #33415f;border-radius:4px;overflow:hidden;display:grid;place-items:center;color:var(--pale);font-size:1.3rem}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.side{display:grid;grid-template-columns:1fr 22rem;gap:3rem 5rem;align-items:start}
+.next{margin-top:3rem}
+canvas{display:block;width:100%;aspect-ratio:5/3}
+.control{display:flex;gap:.8rem;align-items:center;margin-top:.6rem}
+.control input{flex:1;min-width:0;accent-color:var(--sky)}
+.control output{min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
+figcaption{color:var(--pale);font-size:.93rem;line-height:1.45}
+.toy figcaption{margin-top:.5rem}
+.b{color:var(--sky)}.r{color:var(--rose)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{margin-bottom:1.5rem}
+.yr{color:var(--pale)}
+.src{display:block;color:var(--pale)}.src b{color:#fff}
+.pubs .rows a{font-weight:600}
+footer{padding:2rem;text-align:center;color:var(--muted)}
+@media(max-width:820px){header .wrap{flex-direction:column-reverse;gap:2rem;padding-top:3rem;padding-bottom:3rem}#photo{width:17rem}.paper{grid-template-columns:1fr!important}.pic{max-width:20rem}.two,.side{grid-template-columns:1fr}.toy{max-width:24rem}.wrap{padding-left:1.3rem;padding-right:1.3rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="intro">
+    <h1>Matteo <span>Ceci</span></h1>
+    <p class="who">PhD student in Astrophysics<br>University of Florence and INAF Arcetri</p>
+    <p>Email: <a href="mailto:matteo.ceci@unifi.it">matteo.ceci@unifi.it</a></p>
+    <p class="text">I study how active black holes push gas out of their galaxies, and what that does to the galaxy left behind. I follow these outflows in local active galaxies and type 2 quasars with MUSE, JWST and ALMA, and model the gas in 3D.</p>
+    <a class="cv" href="cv.pdf">Full CV</a>
+    <div class="links">
+      <a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Ceci%2C%20Matteo%22&amp;sort=date%20desc">Publications on NASA ADS</a>
+      <!-- Put your own addresses here, then remove the comment marks:
+      <a href="https://orcid.org/YOUR-ORCID">ORCID</a>
+      <a href="YOUR-GOOGLE-SCHOLAR-LINK">Google Scholar</a>
+      <a href="YOUR-LINKEDIN-LINK">LinkedIn</a>
+      -->
+    </div>
+  </div>
+  <!-- Photo: upload a file named photo.jpg and it appears here, cropped to a circle -->
+  <figure id="photo">
+    <img src="photo.jpg" alt="Matteo Ceci, smiling and pointing at a star on a telescope control screen" onerror="this.parentNode.remove()">
+    <figcaption>Me pointing at a tip-tilt star with the loop still open, pretending it is actually an outflow.</figcaption>
+  </figure>
+</div>
+</header>
+<main>
+<div class="pubs"><div class="wrap">
+<h2>Publications</h2>
+<!-- Pictures: upload files named ngc4388.jpg, ngc1365.jpg and ngc6240.jpg -->
+<article class="paper">
+<div class="pic"><span>NGC 4388</span><img src="ngc4388.jpg" alt="NGC 4388" onerror="this.remove()"></div>
+<div><span class="yr">2026</span><h3><a href="https://arxiv.org/abs/2609.22436">Low-power jet-ISM coupling and disk-plane perturbations in the edge-on Seyfert galaxy NGC 4388</a></h3><span class="src"><b>Ceci</b>, Venturi, Marconcini et al., accepted in A&amp;A</span></div>
+</article>
+<article class="paper">
+<div class="pic"><span>NGC 1365</span><img src="ngc1365.jpg" alt="NGC 1365" onerror="this.remove()"></div>
+<div><span class="yr">2026</span><h3><a href="https://doi.org/10.1051/0004-6361/202556352">MIRACLE II. Unveiling the multiphase gas interplay in the circumnuclear region of NGC 1365 via multicloud modeling</a></h3><span class="src"><b>Ceci</b>, Marconcini, Marconi et al., A&amp;A, 707, A376</span></div>
+</article>
+<article class="paper">
+<div class="pic"><span>NGC 6240</span><img src="ngc6240.jpg" alt="NGC 6240" onerror="this.remove()"></div>
+<div><span class="yr">2025</span><h3><a href="https://doi.org/10.1051/0004-6361/202452207">The JWST/NIRSpec view of the nuclear region in the prototypical merging galaxy NGC 6240</a></h3><span class="src"><b>Ceci</b>, Cresci, Arribas et al., A&amp;A, 695, A116</span></div>
+</article>
+</div></div>
+<div class="edu"><div class="wrap side">
+<div>
+<h2>Education</h2>
+<ul class="rows">
+<li><span class="yr">2024–present</span><div><strong>PhD in Physics and Astronomy</strong><span class="src">University of Florence<br>Multiwavelength observations of the interplay between AGN and their host galaxy<br>Supervisors: Giovanni Cresci and Alessandro Marconi</span></div></li>
+<li><span class="yr">2021–2024</span><div><strong>MSc in Physical and Astrophysical Science</strong><span class="src">University of Florence<br>Thesis on the JWST/NIRSpec view of the merging galaxy NGC 6240<br>Supervisor: Giovanni Cresci</span></div></li>
+<li><span class="yr">2018–2021</span><div><strong>BSc in Physics and Astrophysics</strong><span class="src">University of Florence<br>Thesis on the kinematics of quasar outflows<br>Supervisor: Alessandro Marconi</span></div></li>
+</ul>
+</div>
+<figure class="box toy">
+  <canvas id="cone" width="1600" height="960" role="img" aria-label="Simulated velocity map of a two-sided conical outflow, blue where gas approaches and red where it recedes"></canvas>
+  <div class="control"><label for="inc">Tilt towards you</label><input id="inc" type="range" min="0" max="80" value="35"><output id="deg" for="inc">35°</output></div>
+  <figcaption>A toy outflow: gas leaving a black hole in two hollow cones at constant speed. <span class="b">Blue</span> gas approaches you, <span class="r">red</span> gas recedes. Move the slider to change the viewing angle.</figcaption>
+</figure>
+</div></div>
+</main>
+<footer>Matteo Ceci, last updated December 2026</footer>
+<script>
+(function(){
+  // Toy model: hollow bicone, constant radial speed, mean line-of-sight velocity per pixel
+  var c=document.getElementById('cone'),g=c.getContext('2d'),s=document.getElementById('inc'),o=document.getElementById('deg');
+  var N=80,M=48,P=110000,pts=new Float32Array(P*3),seed=7;
+  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var k=0;k<P;k++){
+    var r=Math.sqrt(rnd()),t=(14+22*rnd())*Math.PI/180,f=2*Math.PI*rnd(),d=rnd()<.5?1:-1;
+    pts[3*k]=r*Math.sin(t)*Math.cos(f);pts[3*k+1]=d*r*Math.cos(t);pts[3*k+2]=r*Math.sin(t)*Math.sin(f);
+  }
+  function mix(a,b,t){return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+  var mid=[226,229,236],blue=[24,72,178],red=[182,34,46],pa=-Math.PI/2;
+  function draw(){
+    var i=s.value*Math.PI/180,ci=Math.cos(i),si=Math.sin(i),cp=Math.cos(pa),sp=Math.sin(pa);
+    var n=new Float32Array(N*M),v=new Float32Array(N*M);
+    for(var k=0;k<P;k++){
+      var x=pts[3*k],y=pts[3*k+1],z=pts[3*k+2],Y=y*ci-z*si,Z=y*si+z*ci;
+      var X=x*cp-Y*sp,W=x*sp+Y*cp,a=Math.floor((X/1.04+1)/2*N),b=Math.floor((M/N-W/1.04)/2*N);
+      if(a<0||b<0||a>=N||b>=M)continue;
+      n[b*N+a]++;v[b*N+a]+=Z/Math.sqrt(x*x+y*y+z*z);
+    }
+    var w=c.width/N;g.clearRect(0,0,c.width,c.height);
+    for(var q=0;q<N*M;q++)if(n[q]>4){
+      var m=v[q]/n[q];
+      g.fillStyle=mix(mid,m>0?blue:red,Math.min(1,Math.abs(m)*1.25));
+      g.fillRect((q%N)*w,Math.floor(q/N)*w,w,w);
+    }
+    o.textContent=s.value+'°';
+  }
+  s.addEventListener('input',draw);draw();
+})();
+</script>
+</body>
+</html>
